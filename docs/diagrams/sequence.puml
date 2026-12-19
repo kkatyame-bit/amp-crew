@@ -1,0 +1,37 @@
+@startuml
+autonumber
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #20304A
+skinparam ArrowColor #58679B
+skinparam ArrowFontColor #35456B
+skinparam componentBackgroundColor #EDEEFF
+skinparam componentBorderColor #7064DA
+skinparam packageBackgroundColor #F9FAFE
+skinparam packageBorderColor #A5ADD1
+skinparam databaseBackgroundColor #FFF0CE
+skinparam databaseBorderColor #BC8942
+skinparam participantBackgroundColor #EFEDFF
+skinparam participantBorderColor #7064DA
+skinparam SequenceLifeLineBorderColor #B3B7CE
+skinparam sequenceGroupBorderColor #9EABCA
+skinparam sequenceGroupBackgroundColor #F0F2FC
+participant "Автор" as U
+participant "Обработчик" as C
+database "Журнал" as B
+participant "Коллега" as W
+U -> C : задача 6 · версия 1
+C -> B : сверить с board
+alt версия совпала
+ C -> B : INSERT moved · версия 2
+ B --> C : COMMIT
+ C -> W : WebSocket · снимок
+ C --> U : 201 · новая доска
+ W -> C : старая версия 1
+ C --> W : 409 · перечитать
+else уже изменена
+ C --> U : 409 · без события
+end
+@enduml

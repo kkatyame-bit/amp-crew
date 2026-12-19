@@ -15,3 +15,17 @@ INSERT OR IGNORE INTO events(seq,task,version,kind,title,owner,stage) VALUES
  (5,5,1,'created','Принять оборудование','Марк',2);
 CREATE VIEW IF NOT EXISTS board AS
  SELECT * FROM events e WHERE version=(SELECT MAX(version) FROM events WHERE task=e.task);
+
+CREATE TABLE IF NOT EXISTS change_log(
+    seq INTEGER PRIMARY KEY,
+    action TEXT NOT NULL,
+    entity TEXT NOT NULL,
+    value INTEGER NOT NULL,
+    created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TRIGGER IF NOT EXISTS audit_events
+AFTER INSERT ON events
+BEGIN
+    INSERT INTO change_log(action,entity,value)
+    VALUES('переход',NEW.task || '/' || NEW.version,NEW.stage);
+END;

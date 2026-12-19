@@ -1,0 +1,21 @@
+[
+  {
+    "body": {
+      "detail": "Проверьте поле body.stage",
+      "reason": "less_than_equal"
+    },
+    "contentType": "application/json"
+  },
+  {
+    "body": {
+      "detail": "Новая задача должна иметь название и попасть в план"
+    },
+    "contentType": "application/json"
+  },
+  {
+    "body": {
+      "detail": "Карточка уже изменилась. Доска обновлена"
+    },
+    "contentType": "application/json"
+  }
+]
