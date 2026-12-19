@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8114:8114"
+    volumes:
+      - storage:/app/data
+volumes:
+  storage: {}

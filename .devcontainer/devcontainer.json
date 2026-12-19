@@ -1,0 +1,14 @@
+{
+  "name": "amp-crew",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "forwardPorts": [
+    8114
+  ],
+  "postCreateCommand": "python -m pip install -r requirements.txt",
+  "portsAttributes": {
+    "8114": {
+      "label": "Смена",
+      "onAutoForward": "notify"
+    }
+  }
+}
