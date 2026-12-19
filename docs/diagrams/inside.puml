@@ -1,0 +1,33 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor transparent
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #182945
+skinparam Shadowing false
+skinparam RoundCorner 23
+skinparam rectangleBorderColor #BAC8DF
+skinparam RectangleBorderThickness 1.5
+skinparam ArrowColor #8191AC
+skinparam ArrowFontColor #435877
+skinparam ArrowFontSize 13
+skinparam ArrowThickness 1.6
+skinparam ranksep 44
+skinparam nodesep 42
+skinparam Padding 9
+skinparam RectangleTextAlignment center
+skinparam wrapWidth 250
+hide stereotype
+rectangle "<color:#2352AC><size:14><&person>  ВКЛАДКА А</size></color>\n<size:18><b>Исполнитель</b></size>" as UI #E8F0FF
+rectangle "<color:#6442C8><size:14><&code>  FASTAPI</size></color>\n<size:18><b>Команды</b></size>" as Handler #EEEAFE
+rectangle "<color:#955800><size:14><&hard-drive>  EVENTS</size></color>\n<size:18><b>Журнал</b></size>" as Log #FFF1CF
+rectangle "<color:#955800><size:14><&list>  SQL VIEW</size></color>\n<size:18><b>Доска</b></size>" as Board #FFF1CF
+rectangle "<color:#AD3366><size:14><&signal>  WEBSOCKET</size></color>\n<size:18><b>Рассылка</b></size>" as Socket #FFE6EF
+rectangle "<color:#0A756C><size:14><&people>  ВКЛАДКА Б</size></color>\n<size:18><b>Коллега</b></size>" as Peer #DEF6F2
+UI <-right-> Handler : POST
+Handler <--> Log : INSERT
+Log <--> Board : Версия
+Handler --> Socket : После commit
+Socket --> Peer : Кадр
+Handler <--> Board : Чтение
+@enduml
